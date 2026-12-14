@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>South foehn watch</title>
+<meta name="claude:search" content="A daily south foehn outlook for the Rhine valley. It shows the latest Lugano minus Zürich pressure difference forecast diagram with a plain verdict on whether south foehn is likely to start in the coming days, plus the two previous daily diagrams for comparison. Similar to a weather warning board.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a2b);--ink:light-dark(#14202e,#e8eef6);--sub:light-dark(#4a5868,#a9b6c6);--band:light-dark(#1f3d66,#16304f);--line:light-dark(#d8dee6,#2a3c55);--likely:#e8590c;--possible:#d9a400;--unlikely:#3b7d4f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:28px 16px 24px}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+header .w{padding:0}
+h1{font-weight:800;font-size:clamp(30px,5vw,48px);line-height:1.05;margin:8px 0 10px}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:600;font-size:14px;color:#fff}
+.meta{color:#c9d6e6;font-size:15px}
+main{padding:24px 0 40px}
+.hero{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+img{width:100%;height:auto;display:block;border-radius:6px}
+.detail p{margin:0 0 14px;max-width:62ch}
+.k{font-size:15px;color:var(--sub)}
+.big{font-size:34px;font-weight:800;line-height:1.1}
+h2{font-size:22px;margin:40px 0 14px}
+.hist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.card{border-top:4px solid var(--line);padding-top:10px}
+.card h3{margin:6px 0 8px;font-size:17px}
+.card p{margin:0 0 10px;font-size:15px;color:var(--sub)}
+a{color:inherit}
+footer{border-top:1px solid var(--line);padding:16px 0 30px;font-size:14px;color:var(--sub)}
+</style></head><body>
+<header><div class="w" id="top"><span class="meta">Rhine valley south foehn watch, checked daily at 8:00</span><h1 id="h">Loading the latest check</h1><div id="b"></div></div></header>
+<main class="w"><section class="hero"><figure style="margin:0" id="fig"></figure><div class="detail" id="det"></div></section>
+<h2>Previous checks</h2><div class="hist" id="hist"></div></main>
+<footer class="w">Source: <a href="https://www.rheintalmeteo.ch/prognosen/foehnprognose">rheintalmeteo.ch Föhnprognose</a>, diagram by Profiwetter.ch with Deutscher Wetterdienst (DWD) MOS (Model Output Statistics) data. Rule of thumb from the source: at least +4 hPa (hectopascal) Lugano minus Zürich for foehn in the Alpine valleys, over +8 hPa for foehn reaching the lowlands.</footer>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col={likely:'var(--likely)',possible:'var(--possible)',unlikely:'var(--unlikely)'};
+const lab={likely:'South foehn likely',possible:'South foehn possible',unlikely:'No south foehn expected'};
+fetch('runs.json').then(r=>r.json()).then(runs=>{
+ runs.sort((a,b)=>b.date.localeCompare(a.date));
+ const [n,...old]=runs.slice(0,3);
+ document.getElementById('h').textContent=n.headline;
+ document.getElementById('b').innerHTML=`<span class="badge" style="background:${col[n.level]||'#555'}">${esc(lab[n.level]||n.level)}</span> <span class="meta">Checked ${esc(n.checked)}</span>`;
+ document.getElementById('fig').innerHTML=`<img src="${esc(n.img)}" alt="Foehn diagram, pressure difference Lugano minus Zürich, ${esc(n.date)}">`;
+ document.getElementById('det').innerHTML=`<div class="k">Expected start</div><div class="big">${esc(n.onset||'None in sight')}</div><div class="k" style="margin-top:12px">Forecast peak</div><div class="big">${n.peak!=null?esc((n.peak>0?'+':'')+n.peak)+' hPa':'n/a'}</div><p style="margin-top:18px">${esc(n.detail)}</p>`;
+ document.getElementById('hist').innerHTML=old.length?old.map(r=>`<div class="card" style="border-color:${col[r.level]||'#555'}"><h3>${esc(r.date)}: ${esc(lab[r.level]||r.level)}</h3><p>${esc(r.headline)}</p><img src="${esc(r.img)}" alt="Foehn diagram ${esc(r.date)}"></div>`).join(''):'<p class="k">The previous two daily diagrams appear here once the next runs have saved them.</p>';
+}).catch(e=>{document.getElementById('h').textContent='Could not load the forecast data'});
+}
+</script></body></html>
