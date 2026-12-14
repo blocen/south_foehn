@@ -1,0 +1,27 @@
+name: Notify via ntfy
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/runs.json"]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Send even if no foehn is expected
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send ntfy push if south foehn is likely or possible
+        env:
+          NTFY_TOPIC: ${{ vars.NTFY_TOPIC || 'south-foehn-07ac3e0c669f' }}
+          PAGE_URL: https://blocen.github.io/south_foehn/
+          FORCE: ${{ inputs.force }}
+        run: python3 scripts/notify.py
