@@ -12,6 +12,21 @@ from datetime import date, datetime, timedelta
 from PIL import Image
 
 VALLEY, LOWLAND = 4.0, 8.0
+MARGIN = 0.5  # "borderline": peak within this many hPa below a level
+LEVELS = ["none", "valleys_borderline", "valleys", "lowlands_borderline", "lowlands"]
+
+
+def level(vmax):
+    """One of LEVELS for a peak value: valleys above +4, lowlands from +8."""
+    if vmax >= LOWLAND:
+        return "lowlands"
+    if vmax >= LOWLAND - MARGIN:
+        return "lowlands_borderline"
+    if vmax > VALLEY:
+        return "valleys"
+    if vmax >= VALLEY - MARGIN:
+        return "valleys_borderline"
+    return "none"
 DAYS_DE = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 
@@ -164,7 +179,7 @@ def summary(series, day0):
         vs = [(t, v) for t, v in series if t.date() == d]
         tmax, vmx = max(vs, key=lambda x: x[1])
         tmin, vmn = min(vs, key=lambda x: x[1])
-        reach = "lowland" if vmx >= LOWLAND else "valley" if vmx > VALLEY else "none"
+        reach = level(vmx)
         days.append(dict(day=f"{DAYS_DE[d.weekday()]} {d.day} {d.strftime('%b')}", date=d.isoformat(),
                          max=vmx, max_time=f"{tmax:%H}:00", min=vmn, min_time=f"{tmin:%H}:00",
                          reach=reach, partial=len(vs) < 20))
@@ -174,7 +189,7 @@ def summary(series, day0):
                      peak=p["peak"], peak_time=fmt(p["peak_time"]), dip_hours=p["dips"]) for p in ps]
 
     tpk, vpk = max(series, key=lambda x: x[1])
-    return dict(current=series[0][1], current_time=fmt(series[0][0]),
+    return dict(reach=level(vpk), current=series[0][1], current_time=fmt(series[0][0]),
                 peak=vpk, peak_time=fmt(tpk),
                 valley=dict(status=valley_status, periods=ser(valley)),
                 lowland=dict(status=lowland_status, periods=ser(lowland)),

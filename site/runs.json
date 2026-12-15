@@ -4,8 +4,8 @@
   "checked": "2026-12-15 07:50",
   "level": "likely",
   "onset": "Wed 16 Dec 17:00",
-  "headline": "South foehn likely in the valleys from Wednesday evening to Sunday morning; lowlands borderline",
-  "detail": "This morning the difference Lugano minus Zürich is about −4 hPa (hectopascal), north overpressure. It passes +4 hPa around Wednesday 17:00 and stays above it until Sunday 09:00, apart from short dips on Thursday and Saturday morning. The peak is about +7.9 hPa on Friday around 14:00, just under the +8 hPa lowland level, so foehn reaching the lowlands is borderline.",
+  "headline": "Foehn in the valleys Wednesday evening to Sunday morning, lowlands borderline",
+  "detail": "Above +4 hPa from Wednesday 17:00 to Sunday 09:00, with short dips on Thursday and Saturday morning. Peak +7.9 hPa on Friday afternoon, just short of +8.",
   "peak": 7.9,
   "img": "d-2026-12-15.jpg",
   "current": -4.2,
@@ -54,7 +54,7 @@
     "max_time": "22:00",
     "min": 1.8,
     "min_time": "00:00",
-    "reach": "valley",
+    "reach": "valleys",
     "partial": false
    },
    {
@@ -64,7 +64,7 @@
     "max_time": "23:00",
     "min": 3.9,
     "min_time": "07:00",
-    "reach": "valley",
+    "reach": "valleys",
     "partial": false
    },
    {
@@ -74,7 +74,7 @@
     "max_time": "14:00",
     "min": 5.9,
     "min_time": "05:00",
-    "reach": "valley",
+    "reach": "lowlands_borderline",
     "partial": false
    },
    {
@@ -84,7 +84,7 @@
     "max_time": "21:00",
     "min": 3.6,
     "min_time": "06:00",
-    "reach": "valley",
+    "reach": "valleys",
     "partial": false
    },
    {
@@ -94,18 +94,19 @@
     "max_time": "01:00",
     "min": -0.5,
     "min_time": "23:00",
-    "reach": "valley",
+    "reach": "valleys",
     "partial": false
    }
-  ]
+  ],
+  "reach": "lowlands_borderline"
  },
  {
   "date": "2026-12-14",
   "checked": "2026-12-14 16:09",
   "level": "likely",
   "onset": "Wed 16 Dec 17:00",
-  "headline": "South foehn likely in the valleys from Wednesday evening, lowlands possible Saturday evening",
-  "detail": "The difference Lugano minus Zürich was about −7 hPa (hectopascal), north overpressure. It was forecast to pass +4 hPa around Wednesday 17:00 and stay above it into Saturday night, reaching about +8.4 hPa on Saturday around 21:00.",
+  "headline": "Foehn in the valleys from Wednesday evening, lowlands possible Saturday evening",
+  "detail": "Above +4 hPa from Wednesday 17:00 into Saturday night. Peak +8.4 hPa on Saturday around 21:00.",
   "peak": 8.4,
   "img": "d-2026-12-14.jpg",
   "current": -7.4,
@@ -165,7 +166,7 @@
     "max_time": "22:00",
     "min": 1.4,
     "min_time": "02:00",
-    "reach": "valley",
+    "reach": "valleys",
     "partial": false
    },
    {
@@ -175,7 +176,7 @@
     "max_time": "19:00",
     "min": 3.8,
     "min_time": "07:00",
-    "reach": "valley",
+    "reach": "valleys",
     "partial": false
    },
    {
@@ -185,7 +186,7 @@
     "max_time": "14:00",
     "min": 5.1,
     "min_time": "22:00",
-    "reach": "valley",
+    "reach": "lowlands_borderline",
     "partial": false
    },
    {
@@ -195,9 +196,10 @@
     "max_time": "21:00",
     "min": 4.5,
     "min_time": "07:00",
-    "reach": "lowland",
+    "reach": "lowlands",
     "partial": false
    }
-  ]
+  ],
+  "reach": "lowlands"
  }
 ]

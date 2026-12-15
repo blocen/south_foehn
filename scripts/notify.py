@@ -7,7 +7,8 @@ if not runs:
     sys.exit("runs.json is empty")
 r = sorted(runs, key=lambda x: x["date"], reverse=True)[0]
 v, l = r["valley"], r["lowland"]
-REACH = {"lowland": "lowlands", "valley": "valleys", "none": ""}
+REACH = {"lowlands": "lowlands", "lowlands_borderline": "lowlands borderline",
+         "valleys": "valleys", "valleys_borderline": "valleys borderline", "none": ""}
 
 
 def short(t):  # "Wed 16 Dec 17:00" -> "Wed 17h"
@@ -19,12 +20,12 @@ def span(ps):
     return f"{short(ps[0]['start'])}-{short(ps[-1]['end'])}" if ps else ""
 
 
-title = f"Foehn valleys: {v['status']}"
+title = f"Foehn: {REACH[r['reach']] or 'none'}"
 if v["periods"]:
-    title += f" {span(v['periods'])}"
-title += f" | lowlands: {l['status']}"
-
+    title += f", from {short(v['periods'][0]['start'])}"
 lines = []
+if v["periods"]:
+    lines.append(f">4 hPa: {span(v['periods'])}")
 if l["periods"]:
     lines.append(f"8+ hPa: {span(l['periods'])}")
 lines.append(f"Peak {r['peak']:+.1f} hPa {short(r['peak_time'])}")
@@ -32,7 +33,7 @@ for d in r["days"]:
     lines.append(f"{d['day'][:6]}  {d['min']:+.1f} / {d['max']:+.1f}  {REACH.get(d['reach'], '')}".rstrip())
 body = "\n".join(lines)
 
-# high priority when valley foehn is likely to start within 72 hours (or is under way)
+# high priority when foehn (above 4 hPa for 6+ hours) starts within about 72 hours
 prio = "default"
 if v["status"] == "likely":
     prio = "high"
@@ -46,7 +47,7 @@ if v["status"] == "likely":
             prio = "default"
     except ValueError:
         pass
-elif v["status"] == "unlikely":
+elif r["reach"] == "none":
     prio = "low"
 
 req = urllib.request.Request(

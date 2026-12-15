@@ -40,23 +40,22 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 <header><div class="w"><span class="meta" id="m">Rhine valley south foehn watch, checked daily at 7:50</span><h1 id="h">Loading the latest check</h1><div class="lv" id="lv"></div></div></header>
 <main class="w">
 <section class="hero"><figure style="margin:0" id="fig"></figure>
-<div><h2 style="margin-top:0">Day by day</h2><table id="days"><thead><tr><th>Day</th><th>Low</th><th>High</th><th>Range</th><th>Reaches</th></tr></thead><tbody></tbody></table>
-<p class="note">Lugano minus Zürich pressure difference in hPa (hectopascal), read from the diagram (about ±0.3 hPa, ±1 hour). Above +4: foehn likely in the northern Alpine valleys. +8 or more: foehn can reach the lowlands, but cold air lying in the lowlands often blocks it in winter.</p>
+<div><h2 style="margin-top:0">Day by day</h2><table id="days"><thead><tr><th>Day</th><th>Low</th><th>High</th><th>Range</th><th>Level</th></tr></thead><tbody></tbody></table>
+<p class="note">Lugano minus Zürich, hPa (hectopascal), ±0.3. Valleys: above +4. Lowlands: +8 or more, often blocked by cold air in winter. Borderline: within 0.5 below.</p>
 <div class="detail" id="det"></div></div></section>
 <h2>Previous checks</h2><div class="hist" id="hist"></div></main>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const col={likely:'var(--likely)',possible:'var(--possible)',borderline:'var(--possible)',unlikely:'var(--unlikely)'};
-const reachCol={lowland:'var(--likely)',valley:'var(--possible)'};
-const reachLab={lowland:'Lowlands',valley:'Valleys'};
+const lvCol={lowlands:'var(--likely)',lowlands_borderline:'#d9480f99',valleys:'var(--possible)',valleys_borderline:'#c98f0099',none:'var(--unlikely)'};
+const lvLab={lowlands:'Lowlands',lowlands_borderline:'Lowlands borderline',valleys:'Valleys',valleys_borderline:'Valleys borderline',none:'None'};
 const sgn=v=>v==null?'':(v>0?'+':'')+Number(v).toFixed(1);
-const span=ps=>ps&&ps.length?ps.map(p=>`${esc(p.start)} to ${esc(p.end)}`).join('; '):'';
+const span=ps=>ps&&ps.length?`${esc(ps[0].start)} to ${esc(ps[ps.length-1].end)}`:'none';
 function pills(r){
- if(!r.valley)return `<div class="pill" style="background:${col[r.level]||'#555'}"><b>South foehn ${esc(r.level)}</b>${esc(r.onset)}</div>`;
- const v=r.valley,l=r.lowland;
- return `<div class="pill" style="background:${col[v.status]}"><b>Valleys (above 4 hPa): ${esc(v.status)}</b>${span(v.periods)||'no period above +4 hPa'}</div>`+
- `<div class="pill" style="background:${col[l.status]}"><b>Lowlands (8 hPa or more): ${esc(l.status)}</b>${l.periods.length?span(l.periods):'peak '+esc(sgn(r.peak))+' hPa, '+esc(r.peak_time)}</div>`;
+ if(!r.reach)return `<div class="pill" style="background:var(--possible)"><b>South foehn ${esc(r.level)}</b>${esc(r.onset)}</div>`;
+ return `<div class="pill" style="background:${lvCol[r.reach]}"><b>Level: ${esc(lvLab[r.reach])}</b>Peak ${esc(sgn(r.peak))} hPa, ${esc(r.peak_time)}</div>`+
+ `<div class="pill" style="background:#ffffff22"><b>Above 4 hPa</b>${span(r.valley.periods)}</div>`+
+ (r.lowland.periods.length?`<div class="pill" style="background:#ffffff22"><b>8 hPa or more</b>${span(r.lowland.periods)}</div>`:'');
 }
 const X=v=>(Math.max(-10,Math.min(10,v))+10)*5;
 fetch('runs.json').then(r=>r.json()).then(runs=>{
@@ -66,9 +65,9 @@ fetch('runs.json').then(r=>r.json()).then(runs=>{
  document.getElementById('m').textContent=`Rhine valley south foehn watch, checked ${n.checked}`;
  document.getElementById('lv').innerHTML=pills(n);
  document.getElementById('fig').innerHTML=`<img src="${esc(n.img)}" alt="Foehn diagram, pressure difference Lugano minus Zürich, ${esc(n.date)}">`;
- document.querySelector('#days tbody').innerHTML=(n.days||[]).map(d=>`<tr><td>${esc(d.day)}${d.partial?' <span class="k">(part)</span>':''}</td><td class="n">${esc(sgn(d.min))} <span class="k">${esc(d.min_time)}</span></td><td class="n">${esc(sgn(d.max))} <span class="k">${esc(d.max_time)}</span></td><td><div class="bar"><s style="left:${X(4)}%"></s><s style="left:${X(8)}%"></s><s style="left:${X(0)}%;opacity:1"></s><i style="left:${X(d.min)}%;width:${Math.max(1,X(d.max)-X(d.min))}%;background:${reachCol[d.reach]||'var(--sub)'}"></i></div></td><td>${reachLab[d.reach]?`<span class="tag" style="background:${reachCol[d.reach]}">${esc(reachLab[d.reach])}</span>`:''}</td></tr>`).join('');
+ document.querySelector('#days tbody').innerHTML=(n.days||[]).map(d=>`<tr><td>${esc(d.day)}${d.partial?' <span class="k">(part)</span>':''}</td><td class="n">${esc(sgn(d.min))} <span class="k">${esc(d.min_time)}</span></td><td class="n">${esc(sgn(d.max))} <span class="k">${esc(d.max_time)}</span></td><td><div class="bar"><s style="left:${X(4)}%"></s><s style="left:${X(8)}%"></s><s style="left:${X(0)}%;opacity:1"></s><i style="left:${X(d.min)}%;width:${Math.max(1,X(d.max)-X(d.min))}%;background:${d.reach!=='none'&&lvCol[d.reach]||'var(--sub)'}"></i></div></td><td>${d.reach!=='none'&&lvLab[d.reach]?`<span class="tag" style="background:${lvCol[d.reach]}">${esc(lvLab[d.reach])}</span>`:''}</td></tr>`).join('');
  document.getElementById('det').innerHTML=n.detail?`<p>${esc(n.detail)}</p>`:'';
- document.getElementById('hist').innerHTML=old.length?old.map(r=>`<div class="card" style="border-color:${col[(r.valley||{}).status||r.level]||'#555'}"><h3>${esc(r.date)}</h3><p>${esc(r.headline)}</p><img src="${esc(r.img)}" alt="Foehn diagram ${esc(r.date)}"></div>`).join(''):'<p class="k">The previous two daily diagrams appear here once the next runs have saved them.</p>';
+ document.getElementById('hist').innerHTML=old.length?old.map(r=>`<div class="card" style="border-color:${lvCol[r.reach]||'#555'}"><h3>${esc(r.date)}</h3><p>${esc(r.headline)}</p><img src="${esc(r.img)}" alt="Foehn diagram ${esc(r.date)}"></div>`).join(''):'<p class="k">The previous two daily diagrams appear here once the next runs have saved them.</p>';
 }).catch(e=>{document.getElementById('h').textContent='Could not load the forecast data'});
 }
 </script></body></html>
