@@ -1,3 +1,22 @@
 [
-{"date":"2026-12-14","checked":"2026-12-14 16:09","level":"likely","onset":"Wednesday 16 Dec, around midday","headline":"South foehn likely from Wednesday midday, lasting into the weekend","detail":"Today the pressure difference Lugano minus Zürich is about −7 hPa, so north overpressure (north foehn side). It swings positive on Tuesday afternoon and crosses the +4 hPa foehn threshold around Wednesday midday. From Thursday to Saturday it stays between +4 and +8 hPa, with peaks near +8 on Friday and about +8.4 on Saturday evening, so foehn may reach the lowlands at those peaks. Short dips toward +4 on Thursday morning and Saturday midday could interrupt it.","peak":8.4,"img":"d-2026-12-14.jpg"}
+{
+"date": "2026-12-15",
+"checked": "2026-12-15 07:50",
+"level": "likely",
+"onset": "Wednesday 16 Dec, early afternoon",
+"headline": "South foehn likely from Wednesday early afternoon until Sunday morning",
+"detail": "This morning the pressure difference Lugano minus Zürich is about −4.3 hPa (hectopascal), still north overpressure. It turns positive this evening and crosses the +4 hPa foehn threshold around Wednesday 14:00, then hovers just above +4 with a short dip to about +3.9 on Thursday morning. From Thursday afternoon to Saturday it climbs to +6 to +8 hPa, peaking at about +8.0 on Friday early afternoon, so foehn may briefly reach the lowlands. A dip to about +3.6 early Saturday morning interrupts it, it rebounds to +7.4 Saturday evening, then drops below +4 Sunday late morning and turns negative Sunday night.",
+"peak": 8.0,
+"img": "d-2026-12-15.jpg"
+},
+{
+"date": "2026-12-14",
+"checked": "2026-12-14 16:09",
+"level": "likely",
+"onset": "Wednesday 16 Dec, around midday",
+"headline": "South foehn likely from Wednesday midday, lasting into the weekend",
+"detail": "Today the pressure difference Lugano minus Zürich is about −7 hPa, so north overpressure (north foehn side). It swings positive on Tuesday afternoon and crosses the +4 hPa foehn threshold around Wednesday midday. From Thursday to Saturday it stays between +4 and +8 hPa, with peaks near +8 on Friday and about +8.4 on Saturday evening, so foehn may reach the lowlands at those peaks. Short dips toward +4 on Thursday morning and Saturday midday could interrupt it.",
+"peak": 8.4,
+"img": "d-2026-12-14.jpg"
+}
 ]
