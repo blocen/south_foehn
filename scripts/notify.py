@@ -7,7 +7,7 @@ if not runs:
     sys.exit("runs.json is empty")
 r = sorted(runs, key=lambda x: x["date"], reverse=True)[0]
 v, l = r["valley"], r["lowland"]
-REACH = {"lowland": "lowlands", "valley": "valleys", "north": "north side", "none": "-"}
+REACH = {"lowland": "lowlands", "valley": "valleys", "none": ""}
 
 
 def short(t):  # "Wed 16 Dec 17:00" -> "Wed 17h"
@@ -29,7 +29,7 @@ if l["periods"]:
     lines.append(f"8+ hPa: {span(l['periods'])}")
 lines.append(f"Peak {r['peak']:+.1f} hPa {short(r['peak_time'])}")
 for d in r["days"]:
-    lines.append(f"{d['day'][:6]}  {d['min']:+.1f} / {d['max']:+.1f}  {REACH[d['reach']]}")
+    lines.append(f"{d['day'][:6]}  {d['min']:+.1f} / {d['max']:+.1f}  {REACH.get(d['reach'], '')}".rstrip())
 body = "\n".join(lines)
 
 # high priority when valley foehn is likely to start within 72 hours (or is under way)

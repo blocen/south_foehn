@@ -5,12 +5,11 @@ Goal (from Ray): daily check of https://www.rheintalmeteo.ch/prognosen/foehnprog
 Background: the diagram plots the pressure difference Lugano minus Zürich in hPa for about 6 days (DWD (Deutscher Wetterdienst) MOS (Model Output Statistics), drawn by profiwetter.ch). Two levels:
 - Valleys: above +4 hPa, south foehn likely reaches the northern Alpine valleys (Rhine valley).
 - Lowlands: +8 hPa or more, foehn can reach the lowlands north of the Alps. Word it as possible, never certain: a cold air pool under an inversion often blocks it, especially in winter.
-- −4 hPa or less: north foehn side.
 
 ## Steps (run inside a clone of blocen/south_foehn)
 1. Download: `mkdir -p /tmp/f && curl -fsSL -o /tmp/f/today.png https://profiwetter.ch/wind_foehn_ch_de.png`. If it fails, fetch the rheintalmeteo page and take the <img> whose alt is "Föhndiagramm gerade nicht verfügbar". If both fail, say so and stop. Never invent a forecast.
 2. Numbers: `python3 scripts/extract.py /tmp/f/today.png YYYY-MM-DD` (Europe/Zurich date). It reads the curve from the pixels and prints valley/lowland status, periods (start/end), peak and a per-day low/high table. Open the PNG with the Read tool and check the numbers roughly match what you see. If extract.py fails (layout changed), read the values by eye, say so in the final message, and fix the script later.
-3. Write a headline (one line) and detail (2 to 4 sentences: when valleys start and end, lowland verdict, trend versus the previous entry in site/runs.json: earlier/later, stronger/weaker).
+3. Write a headline (one line) and detail (2 to 4 sentences: only about the +4 and +8 hPa levels (when valleys start and end, lowland verdict), trend versus the previous entry in site/runs.json: earlier/later, stronger/weaker).
 4. Save: `python3 scripts/update.py /tmp/f/today.png YYYY-MM-DD HH:MM --headline "..." --detail "..."`. It writes site/d-DATE.jpg, diagrams/DATE_foehn.png, prepends the entry to site/runs.json, keeps the 3 newest entries and removes old jpgs.
 5. Commit "Foehn check YYYY-MM-DD" and push to main. GitHub Actions then deploys the page (https://blocen.github.io/south_foehn/) and sends the daily ntfy push (topic in README). The push only happens if this commit changes site/runs.json.
 6. Optional mirror: if /mnt/project-files/foehn/ exists, copy site/ and the new PNG there and republish artifact 59fba03d-3ab3-499b-8ef6-61023edaab60 (publish_files, patch mode, runs.json, index.html and the new jpg; remove dropped jpgs). Skip silently if not available.

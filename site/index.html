@@ -41,15 +41,15 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 <main class="w">
 <section class="hero"><figure style="margin:0" id="fig"></figure>
 <div><h2 style="margin-top:0">Day by day</h2><table id="days"><thead><tr><th>Day</th><th>Low</th><th>High</th><th>Range</th><th>Reaches</th></tr></thead><tbody></tbody></table>
-<p class="note">Lugano minus Zürich pressure difference in hPa (hectopascal), read from the diagram (about ±0.3 hPa, ±1 hour). Above +4: foehn likely in the northern Alpine valleys. +8 or more: foehn can reach the lowlands, but cold air lying in the lowlands often blocks it in winter. −4 or less: north foehn side.</p>
+<p class="note">Lugano minus Zürich pressure difference in hPa (hectopascal), read from the diagram (about ±0.3 hPa, ±1 hour). Above +4: foehn likely in the northern Alpine valleys. +8 or more: foehn can reach the lowlands, but cold air lying in the lowlands often blocks it in winter.</p>
 <div class="detail" id="det"></div></div></section>
 <h2>Previous checks</h2><div class="hist" id="hist"></div></main>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const col={likely:'var(--likely)',possible:'var(--possible)',borderline:'var(--possible)',unlikely:'var(--unlikely)'};
-const reachCol={lowland:'var(--likely)',valley:'var(--possible)',north:'var(--north)',none:'var(--unlikely)'};
-const reachLab={lowland:'Lowlands',valley:'Valleys',north:'North side',none:'No foehn'};
+const reachCol={lowland:'var(--likely)',valley:'var(--possible)'};
+const reachLab={lowland:'Lowlands',valley:'Valleys'};
 const sgn=v=>v==null?'':(v>0?'+':'')+Number(v).toFixed(1);
 const span=ps=>ps&&ps.length?ps.map(p=>`${esc(p.start)} to ${esc(p.end)}`).join('; '):'';
 function pills(r){
@@ -66,7 +66,7 @@ fetch('runs.json').then(r=>r.json()).then(runs=>{
  document.getElementById('m').textContent=`Rhine valley south foehn watch, checked ${n.checked}`;
  document.getElementById('lv').innerHTML=pills(n);
  document.getElementById('fig').innerHTML=`<img src="${esc(n.img)}" alt="Foehn diagram, pressure difference Lugano minus Zürich, ${esc(n.date)}">`;
- document.querySelector('#days tbody').innerHTML=(n.days||[]).map(d=>`<tr><td>${esc(d.day)}${d.partial?' <span class="k">(part)</span>':''}</td><td class="n">${esc(sgn(d.min))} <span class="k">${esc(d.min_time)}</span></td><td class="n">${esc(sgn(d.max))} <span class="k">${esc(d.max_time)}</span></td><td><div class="bar"><s style="left:${X(4)}%"></s><s style="left:${X(8)}%"></s><s style="left:${X(0)}%;opacity:1"></s><i style="left:${X(d.min)}%;width:${Math.max(1,X(d.max)-X(d.min))}%;background:${reachCol[d.reach]}"></i></div></td><td><span class="tag" style="background:${reachCol[d.reach]}">${esc(reachLab[d.reach])}</span></td></tr>`).join('');
+ document.querySelector('#days tbody').innerHTML=(n.days||[]).map(d=>`<tr><td>${esc(d.day)}${d.partial?' <span class="k">(part)</span>':''}</td><td class="n">${esc(sgn(d.min))} <span class="k">${esc(d.min_time)}</span></td><td class="n">${esc(sgn(d.max))} <span class="k">${esc(d.max_time)}</span></td><td><div class="bar"><s style="left:${X(4)}%"></s><s style="left:${X(8)}%"></s><s style="left:${X(0)}%;opacity:1"></s><i style="left:${X(d.min)}%;width:${Math.max(1,X(d.max)-X(d.min))}%;background:${reachCol[d.reach]||'var(--sub)'}"></i></div></td><td>${reachLab[d.reach]?`<span class="tag" style="background:${reachCol[d.reach]}">${esc(reachLab[d.reach])}</span>`:''}</td></tr>`).join('');
  document.getElementById('det').innerHTML=n.detail?`<p>${esc(n.detail)}</p>`:'';
  document.getElementById('hist').innerHTML=old.length?old.map(r=>`<div class="card" style="border-color:${col[(r.valley||{}).status||r.level]||'#555'}"><h3>${esc(r.date)}</h3><p>${esc(r.headline)}</p><img src="${esc(r.img)}" alt="Foehn diagram ${esc(r.date)}"></div>`).join(''):'<p class="k">The previous two daily diagrams appear here once the next runs have saved them.</p>';
 }).catch(e=>{document.getElementById('h').textContent='Could not load the forecast data'});

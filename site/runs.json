@@ -44,7 +44,7 @@
     "max_time": "23:00",
     "min": -4.2,
     "min_time": "06:00",
-    "reach": "north",
+    "reach": "none",
     "partial": true
    },
    {
@@ -145,7 +145,7 @@
     "max_time": "23:00",
     "min": -9.0,
     "min_time": "16:00",
-    "reach": "north",
+    "reach": "none",
     "partial": true
    },
    {
@@ -155,7 +155,7 @@
     "max_time": "23:00",
     "min": -5.5,
     "min_time": "02:00",
-    "reach": "north",
+    "reach": "none",
     "partial": false
    },
    {

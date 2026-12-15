@@ -164,7 +164,7 @@ def summary(series, day0):
         vs = [(t, v) for t, v in series if t.date() == d]
         tmax, vmx = max(vs, key=lambda x: x[1])
         tmin, vmn = min(vs, key=lambda x: x[1])
-        reach = "lowland" if vmx >= LOWLAND else "valley" if vmx > VALLEY else "north" if vmn <= -VALLEY else "none"
+        reach = "lowland" if vmx >= LOWLAND else "valley" if vmx > VALLEY else "none"
         days.append(dict(day=f"{DAYS_DE[d.weekday()]} {d.day} {d.strftime('%b')}", date=d.isoformat(),
                          max=vmx, max_time=f"{tmax:%H}:00", min=vmn, min_time=f"{tmin:%H}:00",
                          reach=reach, partial=len(vs) < 20))
