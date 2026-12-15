@@ -8,6 +8,11 @@ Daily check (7:50 Europe/Zurich) of the south foehn forecast for the Rhine valle
 
 Rule of thumb: at least +4 hPa (hectopascal) for south foehn in the Alpine valleys, above +8 hPa for foehn reaching the lowlands.
 
+## How it works
+
+- `scripts/extract.py` reads the curve out of the diagram's pixels (about ±0.3 hPa, ±1 hour) and works out two levels: valleys (above +4 hPa) and lowlands (+8 hPa or more), with start and end times and a day-by-day table of lows and highs.
+- `scripts/update.py` adds the day's check to `site/runs.json` (keeps the latest 3) and saves the diagram.
+
 ## Notifications
 
-`.github/workflows/notify.yml` runs when a daily check updates `site/runs.json`. If the newest check says south foehn is likely (high priority) or possible (normal priority), it sends a push through [ntfy](https://ntfy.sh) to the topic `south-foehn-07ac3e0c669f`. Subscribe to that topic in the ntfy app. To change the topic, set a repository variable `NTFY_TOPIC`. Anyone who knows the topic name can read the messages, so keep it to yourself.
+`.github/workflows/notify.yml` runs when a daily check updates `site/runs.json` and sends a short push through [ntfy](https://ntfy.sh) every day: valley and lowland verdict with times, the peak, and one line per day with low and high. Priority is high when valley foehn is likely to start within about 72 hours. The topic is `south-foehn-07ac3e0c669f`; set a repository variable `NTFY_TOPIC` to change it. Anyone who knows the topic name can read the messages.

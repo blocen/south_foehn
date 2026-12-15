@@ -1,50 +1,74 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>South foehn watch</title>
-<meta name="claude:search" content="A daily south foehn outlook for the Rhine valley. It shows the latest Lugano minus Zürich pressure difference forecast diagram with a plain verdict on whether south foehn is likely to start in the coming days, plus the two previous daily diagrams for comparison. Similar to a weather warning board.">
+<meta name="claude:search" content="A daily south foehn outlook for the Rhine valley. It shows whether foehn is likely in the Alpine valleys (above 4 hPa Lugano minus Zürich) and possible in the lowlands (8 hPa or more), a day-by-day table of highs and lows, and the latest three forecast diagrams. Similar to a weather warning board.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a2b);--ink:light-dark(#14202e,#e8eef6);--sub:light-dark(#4a5868,#a9b6c6);--band:light-dark(#1f3d66,#16304f);--line:light-dark(#d8dee6,#2a3c55);--likely:#e8590c;--possible:#d9a400;--unlikely:#3b7d4f}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a2b);--ink:light-dark(#14202e,#e8eef6);--sub:light-dark(#4a5868,#a9b6c6);--band:light-dark(#1f3d66,#16304f);--line:light-dark(#d8dee6,#2a3c55);--track:light-dark(#eef2f6,#1b2a40);--likely:#e8590c;--possible:#c98f00;--unlikely:#3b7d4f;--north:#3d6fb6}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
 header{background:var(--band);color:#fff;padding:28px 16px 24px}
 .w{max-width:1240px;margin:0 auto;padding:0 16px}
 header .w{padding:0}
-h1{font-weight:800;font-size:clamp(30px,5vw,48px);line-height:1.05;margin:8px 0 10px}
-.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:600;font-size:14px;color:#fff}
+h1{font-weight:800;font-size:clamp(28px,4.6vw,46px);line-height:1.05;margin:8px 0 14px}
 .meta{color:#c9d6e6;font-size:15px}
+.lv{display:flex;flex-wrap:wrap;gap:10px}
+.pill{border-radius:10px;padding:8px 14px;color:#fff;font-size:15px;line-height:1.35}
+.pill b{display:block;font-size:17px}
 main{padding:24px 0 40px}
 .hero{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:start}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
 img{width:100%;height:auto;display:block;border-radius:6px}
-.detail p{margin:0 0 14px;max-width:62ch}
-.k{font-size:15px;color:var(--sub)}
-.big{font-size:34px;font-weight:800;line-height:1.1}
-h2{font-size:22px;margin:40px 0 14px}
+.k{font-size:14px;color:var(--sub)}
+h2{font-size:22px;margin:36px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:600;color:var(--sub);font-size:14px}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{position:relative;height:14px;background:var(--track);border-radius:7px;min-width:90px}
+.bar i{position:absolute;top:2px;height:10px;border-radius:5px}
+.bar s{position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--sub);opacity:.6}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;color:#fff;font-size:13px;font-weight:600}
+.detail p{margin:14px 0 0;max-width:62ch}
 .hist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
 .card{border-top:4px solid var(--line);padding-top:10px}
 .card h3{margin:6px 0 8px;font-size:17px}
 .card p{margin:0 0 10px;font-size:15px;color:var(--sub)}
-a{color:inherit}
-footer{border-top:1px solid var(--line);padding:16px 0 30px;font-size:14px;color:var(--sub)}
+.note{font-size:14px;color:var(--sub);margin-top:10px;max-width:70ch}
 </style></head><body>
-<header><div class="w" id="top"><span class="meta">Rhine valley south foehn watch, checked daily at 8:00</span><h1 id="h">Loading the latest check</h1><div id="b"></div></div></header>
-<main class="w"><section class="hero"><figure style="margin:0" id="fig"></figure><div class="detail" id="det"></div></section>
+<header><div class="w"><span class="meta" id="m">Rhine valley south foehn watch, checked daily at 7:50</span><h1 id="h">Loading the latest check</h1><div class="lv" id="lv"></div></div></header>
+<main class="w">
+<section class="hero"><figure style="margin:0" id="fig"></figure>
+<div><h2 style="margin-top:0">Day by day</h2><table id="days"><thead><tr><th>Day</th><th>Low</th><th>High</th><th>Range</th><th>Reaches</th></tr></thead><tbody></tbody></table>
+<p class="note">Lugano minus Zürich pressure difference in hPa (hectopascal), read from the diagram (about ±0.3 hPa, ±1 hour). Above +4: foehn likely in the northern Alpine valleys. +8 or more: foehn can reach the lowlands, but cold air lying in the lowlands often blocks it in winter. −4 or less: north foehn side.</p>
+<div class="detail" id="det"></div></div></section>
 <h2>Previous checks</h2><div class="hist" id="hist"></div></main>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const col={likely:'var(--likely)',possible:'var(--possible)',unlikely:'var(--unlikely)'};
-const lab={likely:'South foehn likely',possible:'South foehn possible',unlikely:'No south foehn expected'};
+const col={likely:'var(--likely)',possible:'var(--possible)',borderline:'var(--possible)',unlikely:'var(--unlikely)'};
+const reachCol={lowland:'var(--likely)',valley:'var(--possible)',north:'var(--north)',none:'var(--unlikely)'};
+const reachLab={lowland:'Lowlands',valley:'Valleys',north:'North side',none:'No foehn'};
+const sgn=v=>v==null?'':(v>0?'+':'')+Number(v).toFixed(1);
+const span=ps=>ps&&ps.length?ps.map(p=>`${esc(p.start)} to ${esc(p.end)}`).join('; '):'';
+function pills(r){
+ if(!r.valley)return `<div class="pill" style="background:${col[r.level]||'#555'}"><b>South foehn ${esc(r.level)}</b>${esc(r.onset)}</div>`;
+ const v=r.valley,l=r.lowland;
+ return `<div class="pill" style="background:${col[v.status]}"><b>Valleys (above 4 hPa): ${esc(v.status)}</b>${span(v.periods)||'no period above +4 hPa'}</div>`+
+ `<div class="pill" style="background:${col[l.status]}"><b>Lowlands (8 hPa or more): ${esc(l.status)}</b>${l.periods.length?span(l.periods):'peak '+esc(sgn(r.peak))+' hPa, '+esc(r.peak_time)}</div>`;
+}
+const X=v=>(Math.max(-10,Math.min(10,v))+10)*5;
 fetch('runs.json').then(r=>r.json()).then(runs=>{
  runs.sort((a,b)=>b.date.localeCompare(a.date));
  const [n,...old]=runs.slice(0,3);
- document.getElementById('h').textContent=n.headline;
- document.getElementById('b').innerHTML=`<span class="badge" style="background:${col[n.level]||'#555'}">${esc(lab[n.level]||n.level)}</span> <span class="meta">Checked ${esc(n.checked)}</span>`;
+ document.getElementById('h').textContent=n.headline||'Latest check';
+ document.getElementById('m').textContent=`Rhine valley south foehn watch, checked ${n.checked}`;
+ document.getElementById('lv').innerHTML=pills(n);
  document.getElementById('fig').innerHTML=`<img src="${esc(n.img)}" alt="Foehn diagram, pressure difference Lugano minus Zürich, ${esc(n.date)}">`;
- document.getElementById('det').innerHTML=`<div class="k">Expected start</div><div class="big">${esc(n.onset||'None in sight')}</div><div class="k" style="margin-top:12px">Forecast peak</div><div class="big">${n.peak!=null?esc((n.peak>0?'+':'')+n.peak)+' hPa':'n/a'}</div><p style="margin-top:18px">${esc(n.detail)}</p>`;
- document.getElementById('hist').innerHTML=old.length?old.map(r=>`<div class="card" style="border-color:${col[r.level]||'#555'}"><h3>${esc(r.date)}: ${esc(lab[r.level]||r.level)}</h3><p>${esc(r.headline)}</p><img src="${esc(r.img)}" alt="Foehn diagram ${esc(r.date)}"></div>`).join(''):'<p class="k">The previous two daily diagrams appear here once the next runs have saved them.</p>';
+ document.querySelector('#days tbody').innerHTML=(n.days||[]).map(d=>`<tr><td>${esc(d.day)}${d.partial?' <span class="k">(part)</span>':''}</td><td class="n">${esc(sgn(d.min))} <span class="k">${esc(d.min_time)}</span></td><td class="n">${esc(sgn(d.max))} <span class="k">${esc(d.max_time)}</span></td><td><div class="bar"><s style="left:${X(4)}%"></s><s style="left:${X(8)}%"></s><s style="left:${X(0)}%;opacity:1"></s><i style="left:${X(d.min)}%;width:${Math.max(1,X(d.max)-X(d.min))}%;background:${reachCol[d.reach]}"></i></div></td><td><span class="tag" style="background:${reachCol[d.reach]}">${esc(reachLab[d.reach])}</span></td></tr>`).join('');
+ document.getElementById('det').innerHTML=n.detail?`<p>${esc(n.detail)}</p>`:'';
+ document.getElementById('hist').innerHTML=old.length?old.map(r=>`<div class="card" style="border-color:${col[(r.valley||{}).status||r.level]||'#555'}"><h3>${esc(r.date)}</h3><p>${esc(r.headline)}</p><img src="${esc(r.img)}" alt="Foehn diagram ${esc(r.date)}"></div>`).join(''):'<p class="k">The previous two daily diagrams appear here once the next runs have saved them.</p>';
 }).catch(e=>{document.getElementById('h').textContent='Could not load the forecast data'});
 }
 </script></body></html>
