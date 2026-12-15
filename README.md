@@ -15,4 +15,4 @@ Rule of thumb: at least +4 hPa (hectopascal) for south foehn in the Alpine valle
 
 ## Notifications
 
-`.github/workflows/notify.yml` runs when a daily check updates `site/runs.json` and sends a short push through [ntfy](https://ntfy.sh) every day: valley and lowland verdict with times, the peak, and one line per day with low and high. Priority is high when valley foehn is likely to start within about 72 hours. The topic is `south-foehn-07ac3e0c669f`; set a repository variable `NTFY_TOPIC` to change it. Anyone who knows the topic name can read the messages.
+`.github/workflows/notify.yml` runs when a daily check updates `site/runs.json` and sends a short push through [ntfy](https://ntfy.sh) every day: valley and lowland verdict with times, the peak, and one line per day with low and high. The push carries the same text as a monospace table image (`scripts/fonts/`, DejaVu Sans Mono), because phone notifications can't use a fixed font. Priority is high when valley foehn is likely to start within about 72 hours. The topic is `south-foehn-07ac3e0c669f`; set a repository variable `NTFY_TOPIC` to change it. Anyone who knows the topic name can read the messages.
