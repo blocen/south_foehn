@@ -1,5 +1,123 @@
 [
  {
+  "date": "2026-12-18",
+  "checked": "2026-12-18 07:50",
+  "headline": "Foehn in the valleys now until Sunday 02:00, lowlands possible Fri and Sat afternoon",
+  "detail": "Above +4 hPa (hectopascal) from Friday 06:00 to Sunday 02:00, ending about an hour earlier than yesterday's run. Stronger: +8 hPa or more Friday 12:00-16:00 (peak +8.4 at 15:00) and Saturday 13:00-16:00; a cold air pool can still block the lowlands.",
+  "img": "d-2026-12-18.jpg",
+  "reach": "lowlands",
+  "current": 7.1,
+  "current_time": "Fri 18 Dec 06:00",
+  "peak": 8.4,
+  "peak_time": "Fri 18 Dec 15:00",
+  "valley": {
+   "status": "likely",
+   "periods": [
+    {
+     "start": "Fri 18 Dec 06:00",
+     "end": "Sun 20 Dec 02:00",
+     "hours": 45,
+     "peak": 8.4,
+     "peak_time": "Fri 18 Dec 15:00",
+     "dip_hours": 0
+    },
+    {
+     "start": "Sun 20 Dec 09:00",
+     "end": "Sun 20 Dec 09:00",
+     "hours": 1,
+     "peak": 4.2,
+     "peak_time": "Sun 20 Dec 09:00",
+     "dip_hours": 0
+    }
+   ]
+  },
+  "lowland": {
+   "status": "possible",
+   "periods": [
+    {
+     "start": "Fri 18 Dec 12:00",
+     "end": "Fri 18 Dec 16:00",
+     "hours": 5,
+     "peak": 8.4,
+     "peak_time": "Fri 18 Dec 15:00",
+     "dip_hours": 0
+    },
+    {
+     "start": "Sat 19 Dec 13:00",
+     "end": "Sat 19 Dec 16:00",
+     "hours": 4,
+     "peak": 8.1,
+     "peak_time": "Sat 19 Dec 14:00",
+     "dip_hours": 1
+    }
+   ]
+  },
+  "days": [
+   {
+    "day": "Fri 18 Dec",
+    "date": "2026-12-18",
+    "max": 8.4,
+    "max_time": "15:00",
+    "min": 5.1,
+    "min_time": "23:00",
+    "reach": "lowlands",
+    "partial": true
+   },
+   {
+    "day": "Sat 19 Dec",
+    "date": "2026-12-19",
+    "max": 8.1,
+    "max_time": "14:00",
+    "min": 4.5,
+    "min_time": "02:00",
+    "reach": "lowlands",
+    "partial": false
+   },
+   {
+    "day": "Sun 20 Dec",
+    "date": "2026-12-20",
+    "max": 4.7,
+    "max_time": "00:00",
+    "min": -0.0,
+    "min_time": "23:00",
+    "reach": "valleys",
+    "partial": false
+   },
+   {
+    "day": "Mon 21 Dec",
+    "date": "2026-12-21",
+    "max": -0.3,
+    "max_time": "00:00",
+    "min": -5.6,
+    "min_time": "16:00",
+    "reach": "none",
+    "partial": false
+   },
+   {
+    "day": "Tue 22 Dec",
+    "date": "2026-12-22",
+    "max": -0.8,
+    "max_time": "07:00",
+    "min": -5.9,
+    "min_time": "21:00",
+    "reach": "none",
+    "partial": false
+   },
+   {
+    "day": "Wed 23 Dec",
+    "date": "2026-12-23",
+    "max": -4.2,
+    "max_time": "19:00",
+    "min": -6.2,
+    "min_time": "04:00",
+    "reach": "none",
+    "partial": false
+   }
+  ],
+  "level": "likely",
+  "onset": "Fri 18 Dec 06:00"
+ },
+ {
   "date": "2026-12-17",
   "checked": "2026-12-17 07:50",
   "headline": "Foehn in the valleys from today 11:00 to Sunday 03:00, lowlands possible Fri and Sat",
@@ -210,106 +328,5 @@
   ],
   "level": "likely",
   "onset": "Wed 16 Dec 11:00"
- },
- {
-  "date": "2026-12-15",
-  "checked": "2026-12-15 07:50",
-  "level": "likely",
-  "onset": "Wed 16 Dec 17:00",
-  "headline": "Foehn in the valleys Wednesday evening to Sunday morning, lowlands borderline",
-  "detail": "Above +4 hPa from Wednesday 17:00 to Sunday 09:00, with short dips on Thursday and Saturday morning. Peak +7.9 hPa on Friday afternoon, just short of +8.",
-  "peak": 7.9,
-  "img": "d-2026-12-15.jpg",
-  "current": -4.2,
-  "current_time": "Tue 15 Dec 06:00",
-  "peak_time": "Fri 18 Dec 14:00",
-  "valley": {
-   "status": "likely",
-   "periods": [
-    {
-     "start": "Wed 16 Dec 17:00",
-     "end": "Sat 19 Dec 04:00",
-     "hours": 60,
-     "peak": 7.9,
-     "peak_time": "Fri 18 Dec 14:00",
-     "dip_hours": 1
-    },
-    {
-     "start": "Sat 19 Dec 09:00",
-     "end": "Sun 20 Dec 09:00",
-     "hours": 25,
-     "peak": 7.3,
-     "peak_time": "Sat 19 Dec 21:00",
-     "dip_hours": 0
-    }
-   ]
-  },
-  "lowland": {
-   "status": "borderline",
-   "periods": []
-  },
-  "days": [
-   {
-    "day": "Tue 15 Dec",
-    "date": "2026-12-15",
-    "max": 1.7,
-    "max_time": "23:00",
-    "min": -4.2,
-    "min_time": "06:00",
-    "reach": "none",
-    "partial": true
-   },
-   {
-    "day": "Wed 16 Dec",
-    "date": "2026-12-16",
-    "max": 4.6,
-    "max_time": "22:00",
-    "min": 1.8,
-    "min_time": "00:00",
-    "reach": "valleys",
-    "partial": false
-   },
-   {
-    "day": "Thu 17 Dec",
-    "date": "2026-12-17",
-    "max": 7.1,
-    "max_time": "23:00",
-    "min": 3.9,
-    "min_time": "07:00",
-    "reach": "valleys",
-    "partial": false
-   },
-   {
-    "day": "Fri 18 Dec",
-    "date": "2026-12-18",
-    "max": 7.9,
-    "max_time": "14:00",
-    "min": 5.9,
-    "min_time": "05:00",
-    "reach": "lowlands_borderline",
-    "partial": false
-   },
-   {
-    "day": "Sat 19 Dec",
-    "date": "2026-12-19",
-    "max": 7.3,
-    "max_time": "21:00",
-    "min": 3.6,
-    "min_time": "06:00",
-    "reach": "valleys",
-    "partial": false
-   },
-   {
-    "day": "Sun 20 Dec",
-    "date": "2026-12-20",
-    "max": 7.0,
-    "max_time": "01:00",
-    "min": -0.5,
-    "min_time": "23:00",
-    "reach": "valleys",
-    "partial": false
-   }
-  ],
-  "reach": "lowlands_borderline"
  }
 ]
