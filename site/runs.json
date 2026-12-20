@@ -1,5 +1,89 @@
 [
  {
+  "date": "2026-12-20",
+  "checked": "2026-12-20 07:50",
+  "headline": "South foehn over, none expected through Friday 25 Dec",
+  "detail": "Now +1.9 hPa (hectopascal) and falling; the valley foehn ended overnight as yesterday's run expected. Highest ahead is +1.5 hPa Tuesday 06:00, well below +4 hPa.",
+  "img": "d-2026-12-20.jpg",
+  "reach": "none",
+  "current": 1.9,
+  "current_time": "Sun 20 Dec 06:00",
+  "peak": 1.9,
+  "peak_time": "Sun 20 Dec 06:00",
+  "valley": {
+   "status": "unlikely",
+   "periods": []
+  },
+  "lowland": {
+   "status": "unlikely",
+   "periods": []
+  },
+  "days": [
+   {
+    "day": "Sun 20 Dec",
+    "date": "2026-12-20",
+    "max": 1.9,
+    "max_time": "06:00",
+    "min": -0.8,
+    "min_time": "23:00",
+    "reach": "none",
+    "partial": true
+   },
+   {
+    "day": "Mon 21 Dec",
+    "date": "2026-12-21",
+    "max": -0.9,
+    "max_time": "23:00",
+    "min": -4.2,
+    "min_time": "16:00",
+    "reach": "none",
+    "partial": false
+   },
+   {
+    "day": "Tue 22 Dec",
+    "date": "2026-12-22",
+    "max": 1.5,
+    "max_time": "06:00",
+    "min": -2.8,
+    "min_time": "20:00",
+    "reach": "none",
+    "partial": false
+   },
+   {
+    "day": "Wed 23 Dec",
+    "date": "2026-12-23",
+    "max": -2.9,
+    "max_time": "00:00",
+    "min": -6.4,
+    "min_time": "16:00",
+    "reach": "none",
+    "partial": false
+   },
+   {
+    "day": "Thu 24 Dec",
+    "date": "2026-12-24",
+    "max": -3.0,
+    "max_time": "07:00",
+    "min": -7.2,
+    "min_time": "16:00",
+    "reach": "none",
+    "partial": false
+   },
+   {
+    "day": "Fri 25 Dec",
+    "date": "2026-12-25",
+    "max": -6.5,
+    "max_time": "21:00",
+    "min": -7.6,
+    "min_time": "03:00",
+    "reach": "none",
+    "partial": false
+   }
+  ],
+  "level": "unlikely",
+  "onset": ""
+ },
+ {
   "date": "2026-12-19",
   "checked": "2026-12-19 07:50",
   "headline": "Foehn in the valleys now until Sunday 02:00, lowlands possible today 12:00-15:00",
@@ -218,115 +302,5 @@
   ],
   "level": "likely",
   "onset": "Fri 18 Dec 06:00"
- },
- {
-  "date": "2026-12-17",
-  "checked": "2026-12-17 07:50",
-  "headline": "Foehn in the valleys from today 11:00 to Sunday 03:00, lowlands possible Fri and Sat",
-  "detail": "Above +4 hPa from Thursday 11:00 to Sunday 03:00, a day later than yesterday's run expected and ending six hours earlier. Peaks +8.0 hPa Friday 14:00 and +8.1 hPa Saturday 17:00, each only briefly at the lowland level.",
-  "img": "d-2026-12-17.jpg",
-  "reach": "lowlands",
-  "current": 3.5,
-  "current_time": "Thu 17 Dec 06:00",
-  "peak": 8.1,
-  "peak_time": "Sat 19 Dec 17:00",
-  "valley": {
-   "status": "likely",
-   "periods": [
-    {
-     "start": "Thu 17 Dec 11:00",
-     "end": "Sun 20 Dec 03:00",
-     "hours": 65,
-     "peak": 8.1,
-     "peak_time": "Sat 19 Dec 17:00",
-     "dip_hours": 1
-    }
-   ]
-  },
-  "lowland": {
-   "status": "borderline",
-   "periods": [
-    {
-     "start": "Fri 18 Dec 14:00",
-     "end": "Fri 18 Dec 14:00",
-     "hours": 1,
-     "peak": 8.0,
-     "peak_time": "Fri 18 Dec 14:00",
-     "dip_hours": 0
-    },
-    {
-     "start": "Sat 19 Dec 17:00",
-     "end": "Sat 19 Dec 17:00",
-     "hours": 1,
-     "peak": 8.1,
-     "peak_time": "Sat 19 Dec 17:00",
-     "dip_hours": 0
-    }
-   ]
-  },
-  "days": [
-   {
-    "day": "Thu 17 Dec",
-    "date": "2026-12-17",
-    "max": 6.2,
-    "max_time": "23:00",
-    "min": 3.5,
-    "min_time": "06:00",
-    "reach": "valleys",
-    "partial": true
-   },
-   {
-    "day": "Fri 18 Dec",
-    "date": "2026-12-18",
-    "max": 8.0,
-    "max_time": "14:00",
-    "min": 4.9,
-    "min_time": "23:00",
-    "reach": "lowlands",
-    "partial": false
-   },
-   {
-    "day": "Sat 19 Dec",
-    "date": "2026-12-19",
-    "max": 8.1,
-    "max_time": "17:00",
-    "min": 3.9,
-    "min_time": "04:00",
-    "reach": "lowlands",
-    "partial": false
-   },
-   {
-    "day": "Sun 20 Dec",
-    "date": "2026-12-20",
-    "max": 6.0,
-    "max_time": "00:00",
-    "min": -1.0,
-    "min_time": "23:00",
-    "reach": "valleys",
-    "partial": false
-   },
-   {
-    "day": "Mon 21 Dec",
-    "date": "2026-12-21",
-    "max": -0.6,
-    "max_time": "00:00",
-    "min": -3.8,
-    "min_time": "15:00",
-    "reach": "none",
-    "partial": false
-   },
-   {
-    "day": "Tue 22 Dec",
-    "date": "2026-12-22",
-    "max": -0.7,
-    "max_time": "00:00",
-    "min": -5.3,
-    "min_time": "20:00",
-    "reach": "none",
-    "partial": false
-   }
-  ],
-  "level": "likely",
-  "onset": "Thu 17 Dec 11:00"
  }
 ]
