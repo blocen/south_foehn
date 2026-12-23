@@ -1,5 +1,89 @@
 [
  {
+  "date": "2026-12-23",
+  "checked": "2026-12-23 07:50",
+  "headline": "No south foehn through Monday 28 Dec",
+  "detail": "Highest ahead is +0.1 hPa (hectopascal) Saturday 21:00, far below +4 hPa and practically unchanged from yesterday's run. All other days stay negative.",
+  "img": "d-2026-12-23.jpg",
+  "reach": "none",
+  "current": -3.2,
+  "current_time": "Wed 23 Dec 06:00",
+  "peak": 0.1,
+  "peak_time": "Sat 26 Dec 21:00",
+  "valley": {
+   "status": "unlikely",
+   "periods": []
+  },
+  "lowland": {
+   "status": "unlikely",
+   "periods": []
+  },
+  "days": [
+   {
+    "day": "Wed 23 Dec",
+    "date": "2026-12-23",
+    "max": -3.1,
+    "max_time": "07:00",
+    "min": -6.5,
+    "min_time": "16:00",
+    "reach": "none",
+    "partial": true
+   },
+   {
+    "day": "Thu 24 Dec",
+    "date": "2026-12-24",
+    "max": -3.6,
+    "max_time": "08:00",
+    "min": -8.1,
+    "min_time": "23:00",
+    "reach": "none",
+    "partial": false
+   },
+   {
+    "day": "Fri 25 Dec",
+    "date": "2026-12-25",
+    "max": -6.7,
+    "max_time": "23:00",
+    "min": -10.7,
+    "min_time": "14:00",
+    "reach": "none",
+    "partial": false
+   },
+   {
+    "day": "Sat 26 Dec",
+    "date": "2026-12-26",
+    "max": 0.1,
+    "max_time": "21:00",
+    "min": -6.3,
+    "min_time": "00:00",
+    "reach": "none",
+    "partial": false
+   },
+   {
+    "day": "Sun 27 Dec",
+    "date": "2026-12-27",
+    "max": -0.4,
+    "max_time": "00:00",
+    "min": -8.1,
+    "min_time": "12:00",
+    "reach": "none",
+    "partial": false
+   },
+   {
+    "day": "Mon 28 Dec",
+    "date": "2026-12-28",
+    "max": -2.0,
+    "max_time": "10:00",
+    "min": -3.8,
+    "min_time": "00:00",
+    "reach": "none",
+    "partial": false
+   }
+  ],
+  "level": "unlikely",
+  "onset": ""
+ },
+ {
   "date": "2026-12-22",
   "checked": "2026-12-22 07:50",
   "headline": "No south foehn through Sunday 27 Dec",
@@ -160,90 +244,6 @@
     "max_time": "11:00",
     "min": -5.2,
     "min_time": "00:00",
-    "reach": "none",
-    "partial": false
-   }
-  ],
-  "level": "unlikely",
-  "onset": ""
- },
- {
-  "date": "2026-12-20",
-  "checked": "2026-12-20 07:50",
-  "headline": "South foehn over, none expected through Friday 25 Dec",
-  "detail": "Now +1.9 hPa (hectopascal) and falling; the valley foehn ended overnight as yesterday's run expected. Highest ahead is +1.5 hPa Tuesday 06:00, well below +4 hPa.",
-  "img": "d-2026-12-20.jpg",
-  "reach": "none",
-  "current": 1.9,
-  "current_time": "Sun 20 Dec 06:00",
-  "peak": 1.9,
-  "peak_time": "Sun 20 Dec 06:00",
-  "valley": {
-   "status": "unlikely",
-   "periods": []
-  },
-  "lowland": {
-   "status": "unlikely",
-   "periods": []
-  },
-  "days": [
-   {
-    "day": "Sun 20 Dec",
-    "date": "2026-12-20",
-    "max": 1.9,
-    "max_time": "06:00",
-    "min": -0.8,
-    "min_time": "23:00",
-    "reach": "none",
-    "partial": true
-   },
-   {
-    "day": "Mon 21 Dec",
-    "date": "2026-12-21",
-    "max": -0.9,
-    "max_time": "23:00",
-    "min": -4.2,
-    "min_time": "16:00",
-    "reach": "none",
-    "partial": false
-   },
-   {
-    "day": "Tue 22 Dec",
-    "date": "2026-12-22",
-    "max": 1.5,
-    "max_time": "06:00",
-    "min": -2.8,
-    "min_time": "20:00",
-    "reach": "none",
-    "partial": false
-   },
-   {
-    "day": "Wed 23 Dec",
-    "date": "2026-12-23",
-    "max": -2.9,
-    "max_time": "00:00",
-    "min": -6.4,
-    "min_time": "16:00",
-    "reach": "none",
-    "partial": false
-   },
-   {
-    "day": "Thu 24 Dec",
-    "date": "2026-12-24",
-    "max": -3.0,
-    "max_time": "07:00",
-    "min": -7.2,
-    "min_time": "16:00",
-    "reach": "none",
-    "partial": false
-   },
-   {
-    "day": "Fri 25 Dec",
-    "date": "2026-12-25",
-    "max": -6.5,
-    "max_time": "21:00",
-    "min": -7.6,
-    "min_time": "03:00",
     "reach": "none",
     "partial": false
    }

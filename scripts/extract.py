@@ -69,13 +69,18 @@ def calibrate(px, W, H):
             out.append(cur)
         return [sum(b) / len(b) for b in out]
 
-    grey = bands(is_grey, 0.6)            # +-8, +-6, +-2
+    grey = bands(is_grey, 0.6)            # other gridlines, every 2 hPa
     dashed = bands(is_line, 0.45)         # +-4
     zero = bands(is_navy, 0.8)            # 0
-    if len(grey) != 6 or len(dashed) != 2 or len(zero) != 1:
+    if len(grey) < 4 or len(dashed) != 2 or len(zero) != 1:
         raise SystemExit(f"calibration failed: grey={grey} dashed={dashed} zero={zero}")
+    # the axis range varies (e.g. down to -10), so number the lines from the +-4 pair
     ys = sorted(grey + dashed + zero)
-    vals = [8, 6, 4, 2, 0, -2, -4, -6, -8]
+    y0, step = sum(dashed) / 2, (max(dashed) - min(dashed)) / 4
+    ks = [(y0 - y) / step for y in ys]
+    vals = [2 * round(k) for k in ks]
+    if any(abs(k - round(k)) > 0.1 for k in ks) or any(u - v != 2 for u, v in zip(vals, vals[1:])):
+        raise SystemExit(f"calibration failed: uneven gridlines {ys}")
     # least squares fit value = a*y + b
     my, mv = statistics.mean(ys), statistics.mean(vals)
     a = sum((y - my) * (v - mv) for y, v in zip(ys, vals)) / sum((y - my) ** 2 for y in ys)
