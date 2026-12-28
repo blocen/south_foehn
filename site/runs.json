@@ -1,5 +1,115 @@
 [
  {
+  "date": "2026-12-28",
+  "checked": "2026-12-28 07:50",
+  "headline": "Valley foehn likely Wednesday 30 Dec, lowlands possible, peak +8.3 hPa",
+  "detail": "Above +4 hPa (hectopascal) Wednesday 09:00 to Thursday 10:00, peak +8.3 at 18:00, at or above +8 only 17:00 to 21:00: lowlands possible, a cold air pool can block it. Slightly weaker than yesterday's run (peak +8.9); new second valley phase Friday 18:00 to Saturday 02:00, peak about +7.",
+  "img": "d-2026-12-28.jpg",
+  "reach": "lowlands",
+  "current": -2.0,
+  "current_time": "Mon 28 Dec 05:00",
+  "peak": 8.3,
+  "peak_time": "Wed 30 Dec 18:00",
+  "valley": {
+   "status": "likely",
+   "periods": [
+    {
+     "start": "Wed 30 Dec 09:00",
+     "end": "Thu 31 Dec 10:00",
+     "hours": 26,
+     "peak": 8.3,
+     "peak_time": "Wed 30 Dec 18:00",
+     "dip_hours": 0
+    },
+    {
+     "start": "Fri 1 Jan 18:00",
+     "end": "Sat 2 Jan 02:00",
+     "hours": 9,
+     "peak": 6.7,
+     "peak_time": "Fri 1 Jan 21:00",
+     "dip_hours": 0
+    }
+   ]
+  },
+  "lowland": {
+   "status": "possible",
+   "periods": [
+    {
+     "start": "Wed 30 Dec 17:00",
+     "end": "Wed 30 Dec 21:00",
+     "hours": 5,
+     "peak": 8.3,
+     "peak_time": "Wed 30 Dec 18:00",
+     "dip_hours": 0
+    }
+   ]
+  },
+  "days": [
+   {
+    "day": "Mon 28 Dec",
+    "date": "2026-12-28",
+    "max": -0.3,
+    "max_time": "09:00",
+    "min": -6.3,
+    "min_time": "22:00",
+    "reach": "none",
+    "partial": true
+   },
+   {
+    "day": "Tue 29 Dec",
+    "date": "2026-12-29",
+    "max": -0.5,
+    "max_time": "23:00",
+    "min": -6.0,
+    "min_time": "00:00",
+    "reach": "none",
+    "partial": false
+   },
+   {
+    "day": "Wed 30 Dec",
+    "date": "2026-12-30",
+    "max": 8.3,
+    "max_time": "18:00",
+    "min": -0.2,
+    "min_time": "00:00",
+    "reach": "lowlands",
+    "partial": false
+   },
+   {
+    "day": "Thu 31 Dec",
+    "date": "2026-12-31",
+    "max": 7.5,
+    "max_time": "00:00",
+    "min": -1.1,
+    "min_time": "23:00",
+    "reach": "lowlands_borderline",
+    "partial": false
+   },
+   {
+    "day": "Fri 1 Jan",
+    "date": "2027-01-01",
+    "max": 6.7,
+    "max_time": "21:00",
+    "min": -1.9,
+    "min_time": "04:00",
+    "reach": "valleys",
+    "partial": false
+   },
+   {
+    "day": "Sat 2 Jan",
+    "date": "2027-01-02",
+    "max": 5.5,
+    "max_time": "00:00",
+    "min": -4.4,
+    "min_time": "23:00",
+    "reach": "valleys",
+    "partial": false
+   }
+  ],
+  "level": "likely",
+  "onset": "Wed 30 Dec 09:00"
+ },
+ {
   "date": "2026-12-27",
   "checked": "2026-12-27 07:50",
   "headline": "Valley foehn likely Wednesday 30 Dec, lowlands possible, peak +8.9 hPa",
@@ -193,98 +303,5 @@
   ],
   "level": "likely",
   "onset": "Wed 30 Dec 07:00"
- },
- {
-  "date": "2026-12-25",
-  "checked": "2026-12-25 07:50",
-  "headline": "Valley foehn possible Wednesday 30 Dec, peak +5.1 hPa",
-  "detail": "Above +4 hPa (hectopascal) Wednesday 09:00 to 18:00, peak +5.1 at 13:00, lowlands not reached. New signal: yesterday's run ended Tuesday at +0.3, now +2.9 for the same time.",
-  "img": "d-2026-12-25.jpg",
-  "reach": "valleys",
-  "current": -9.8,
-  "current_time": "Fri 25 Dec 06:00",
-  "peak": 5.1,
-  "peak_time": "Wed 30 Dec 13:00",
-  "valley": {
-   "status": "likely",
-   "periods": [
-    {
-     "start": "Wed 30 Dec 09:00",
-     "end": "Wed 30 Dec 18:00",
-     "hours": 10,
-     "peak": 5.1,
-     "peak_time": "Wed 30 Dec 13:00",
-     "dip_hours": 0
-    }
-   ]
-  },
-  "lowland": {
-   "status": "unlikely",
-   "periods": []
-  },
-  "days": [
-   {
-    "day": "Fri 25 Dec",
-    "date": "2026-12-25",
-    "max": -8.4,
-    "max_time": "23:00",
-    "min": -12.3,
-    "min_time": "14:00",
-    "reach": "none",
-    "partial": true
-   },
-   {
-    "day": "Sat 26 Dec",
-    "date": "2026-12-26",
-    "max": 2.1,
-    "max_time": "22:00",
-    "min": -7.6,
-    "min_time": "00:00",
-    "reach": "none",
-    "partial": false
-   },
-   {
-    "day": "Sun 27 Dec",
-    "date": "2026-12-27",
-    "max": 2.1,
-    "max_time": "00:00",
-    "min": -10.0,
-    "min_time": "17:00",
-    "reach": "none",
-    "partial": false
-   },
-   {
-    "day": "Mon 28 Dec",
-    "date": "2026-12-28",
-    "max": -1.8,
-    "max_time": "23:00",
-    "min": -6.4,
-    "min_time": "00:00",
-    "reach": "none",
-    "partial": false
-   },
-   {
-    "day": "Tue 29 Dec",
-    "date": "2026-12-29",
-    "max": 2.9,
-    "max_time": "23:00",
-    "min": -2.0,
-    "min_time": "01:00",
-    "reach": "none",
-    "partial": false
-   },
-   {
-    "day": "Wed 30 Dec",
-    "date": "2026-12-30",
-    "max": 5.1,
-    "max_time": "13:00",
-    "min": 2.6,
-    "min_time": "23:00",
-    "reach": "valleys",
-    "partial": false
-   }
-  ],
-  "level": "likely",
-  "onset": "Wed 30 Dec 09:00"
  }
 ]
