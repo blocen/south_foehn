@@ -1,5 +1,89 @@
 [
  {
+  "date": "2027-01-02",
+  "checked": "2027-01-02 07:50",
+  "headline": "No south foehn through Thursday 7 Jan, peak +0.5 hPa",
+  "detail": "Stays below +4 hPa (hectopascal) throughout, peak +0.5 Thursday 05:00. First check since 29 December: the source refused downloads for three days, so there is no day-to-day trend.",
+  "img": "d-2027-01-02.jpg",
+  "reach": "none",
+  "current": -1.1,
+  "current_time": "Sat 2 Jan 06:00",
+  "peak": 0.5,
+  "peak_time": "Thu 7 Jan 05:00",
+  "valley": {
+   "status": "unlikely",
+   "periods": []
+  },
+  "lowland": {
+   "status": "unlikely",
+   "periods": []
+  },
+  "days": [
+   {
+    "day": "Sat 2 Jan",
+    "date": "2027-01-02",
+    "max": -1.1,
+    "max_time": "06:00",
+    "min": -8.8,
+    "min_time": "17:00",
+    "reach": "none",
+    "partial": true
+   },
+   {
+    "day": "Sun 3 Jan",
+    "date": "2027-01-03",
+    "max": -4.7,
+    "max_time": "23:00",
+    "min": -8.8,
+    "min_time": "01:00",
+    "reach": "none",
+    "partial": false
+   },
+   {
+    "day": "Mon 4 Jan",
+    "date": "2027-01-04",
+    "max": -4.2,
+    "max_time": "02:00",
+    "min": -8.7,
+    "min_time": "16:00",
+    "reach": "none",
+    "partial": false
+   },
+   {
+    "day": "Tue 5 Jan",
+    "date": "2027-01-05",
+    "max": -3.5,
+    "max_time": "23:00",
+    "min": -8.7,
+    "min_time": "05:00",
+    "reach": "none",
+    "partial": false
+   },
+   {
+    "day": "Wed 6 Jan",
+    "date": "2027-01-06",
+    "max": -0.2,
+    "max_time": "11:00",
+    "min": -3.3,
+    "min_time": "00:00",
+    "reach": "none",
+    "partial": false
+   },
+   {
+    "day": "Thu 7 Jan",
+    "date": "2027-01-07",
+    "max": 0.5,
+    "max_time": "05:00",
+    "min": -2.3,
+    "min_time": "13:00",
+    "reach": "none",
+    "partial": false
+   }
+  ],
+  "level": "unlikely",
+  "onset": ""
+ },
+ {
   "date": "2026-12-29",
   "checked": "2026-12-29 07:50",
   "headline": "Valley foehn likely Wed 30 Dec and Fri 1 Jan, lowlands possible, peak +9.0 hPa",
@@ -226,107 +310,5 @@
   ],
   "level": "likely",
   "onset": "Wed 30 Dec 09:00"
- },
- {
-  "date": "2026-12-27",
-  "checked": "2026-12-27 07:50",
-  "headline": "Valley foehn likely Wednesday 30 Dec, lowlands possible, peak +8.9 hPa",
-  "detail": "Above +4 hPa (hectopascal) Wednesday 08:00 to Thursday 07:00, peak +8.9 at 19:00, at or above +8 Wednesday 16:00 to Thursday 00:00: lowlands possible, a cold air pool can block it. Stronger and longer than yesterday's run (peak +7.6, ended Thursday 00:00).",
-  "img": "d-2026-12-27.jpg",
-  "reach": "lowlands",
-  "current": -5.2,
-  "current_time": "Sun 27 Dec 06:00",
-  "peak": 8.9,
-  "peak_time": "Wed 30 Dec 19:00",
-  "valley": {
-   "status": "likely",
-   "periods": [
-    {
-     "start": "Wed 30 Dec 08:00",
-     "end": "Thu 31 Dec 07:00",
-     "hours": 24,
-     "peak": 8.9,
-     "peak_time": "Wed 30 Dec 19:00",
-     "dip_hours": 0
-    }
-   ]
-  },
-  "lowland": {
-   "status": "possible",
-   "periods": [
-    {
-     "start": "Wed 30 Dec 16:00",
-     "end": "Thu 31 Dec 00:00",
-     "hours": 9,
-     "peak": 8.9,
-     "peak_time": "Wed 30 Dec 19:00",
-     "dip_hours": 0
-    }
-   ]
-  },
-  "days": [
-   {
-    "day": "Sun 27 Dec",
-    "date": "2026-12-27",
-    "max": -4.4,
-    "max_time": "23:00",
-    "min": -8.8,
-    "min_time": "14:00",
-    "reach": "none",
-    "partial": true
-   },
-   {
-    "day": "Mon 28 Dec",
-    "date": "2026-12-28",
-    "max": -1.9,
-    "max_time": "08:00",
-    "min": -6.4,
-    "min_time": "20:00",
-    "reach": "none",
-    "partial": false
-   },
-   {
-    "day": "Tue 29 Dec",
-    "date": "2026-12-29",
-    "max": 0.1,
-    "max_time": "23:00",
-    "min": -5.8,
-    "min_time": "00:00",
-    "reach": "none",
-    "partial": false
-   },
-   {
-    "day": "Wed 30 Dec",
-    "date": "2026-12-30",
-    "max": 8.9,
-    "max_time": "19:00",
-    "min": 0.7,
-    "min_time": "00:00",
-    "reach": "lowlands",
-    "partial": false
-   },
-   {
-    "day": "Thu 31 Dec",
-    "date": "2026-12-31",
-    "max": 8.2,
-    "max_time": "00:00",
-    "min": -0.9,
-    "min_time": "23:00",
-    "reach": "lowlands",
-    "partial": false
-   },
-   {
-    "day": "Fri 1 Jan",
-    "date": "2027-01-01",
-    "max": 3.7,
-    "max_time": "23:00",
-    "min": -0.8,
-    "min_time": "00:00",
-    "reach": "valleys_borderline",
-    "partial": false
-   }
-  ],
-  "level": "likely",
-  "onset": "Wed 30 Dec 08:00"
  }
 ]
